@@ -1,0 +1,13 @@
+Log Summary
+-----------
+ERROR: 6
+INFO: 10
+WARN: 4
+
+Error Details:
+2024-01-15 10:31:02 - Database connection failed
+2024-01-15 10:34:10 - NullPointerException in module X
+2024-01-15 10:38:12 - Timeout waiting for service
+2024-01-15 10:41:02 - API Gateway timeout
+2024-01-15 10:44:10 - IndexOutOfBoundsException
+2024-01-15 10:48:12 - Payment processing failed
