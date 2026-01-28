@@ -1,0 +1,9 @@
+/Users/gotamsingh/Desktop/ProjectRevature/SpringBootProject/stage-3-spring-core/src/main/java/com/example/taskmanager/config/AppConfig.java
+/Users/gotamsingh/Desktop/ProjectRevature/SpringBootProject/stage-3-spring-core/src/main/java/com/example/taskmanager/model/Task.java
+/Users/gotamsingh/Desktop/ProjectRevature/SpringBootProject/stage-3-spring-core/src/main/java/com/example/taskmanager/Main.java
+/Users/gotamsingh/Desktop/ProjectRevature/SpringBootProject/stage-3-spring-core/src/main/java/com/example/taskmanager/model/TaskStatus.java
+/Users/gotamsingh/Desktop/ProjectRevature/SpringBootProject/stage-3-spring-core/src/main/java/com/example/taskmanager/service/TaskService.java
+/Users/gotamsingh/Desktop/ProjectRevature/SpringBootProject/stage-3-spring-core/src/main/java/com/example/taskmanager/ui/ConsoleUI.java
+/Users/gotamsingh/Desktop/ProjectRevature/SpringBootProject/stage-3-spring-core/src/main/java/com/example/taskmanager/config/DatabaseInitializer.java
+/Users/gotamsingh/Desktop/ProjectRevature/SpringBootProject/stage-3-spring-core/src/main/java/com/example/taskmanager/repository/TaskRepository.java
+/Users/gotamsingh/Desktop/ProjectRevature/SpringBootProject/stage-3-spring-core/src/main/java/com/example/taskmanager/repository/ConnectionManager.java

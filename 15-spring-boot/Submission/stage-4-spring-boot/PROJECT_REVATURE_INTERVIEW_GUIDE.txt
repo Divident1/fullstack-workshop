@@ -1,0 +1,73 @@
+REACTIVE TASK MANAGER API - PROJECT OVERVIEW
+============================================
+
+1. PROJECT INTRODUCTION
+-----------------------
+This project is a high-performance, non-blocking RESTful API designed to manage tasks efficiently. Unlike traditional thread-per-request applications, this system is built on a Reactive Stack (Spring WebFlux) to handle high concurrency with minimal resource usage. It provides a robust backend for creating, reading, updating, and deleting (CRUD) tasks.
+
+2. TECHNOLOGY STACK
+-------------------
+• Core Framework: Spring Boot 3.2.2
+• Language: Java 17
+• Reactive Web Framework: Spring WebFlux (Netty Server)
+• Database Access: Spring Data R2DBC (Reactive Relational Database Connectivity)
+• Database: 
+    - H2 (In-memory/Embedded for development)
+    - Compatible with MySQL (via R2DBC driver configuration)
+• Build Tool: Maven
+
+3. ARCHITECTURAL DESIGN
+-----------------------
+The application follows a clean, layered architecture designed for separation of concerns and maintainability.
+
+[ Client / API Consumer ]
+         ⬇
+[ Controller Layer (TaskController) ] 
+   - Handles HTTP Requests Asynchronously
+   - Returns Mono<T> (0-1 item) or Flux<T> (stream of items)
+         ⬇
+[ Service Layer (TaskService) ]
+   - Contains business logic
+   - Orchestrates data flow
+         ⬇
+[ Repository Layer (TaskRepository) ]
+   - Extends R2dbcRepository
+   - Executes non-blocking SQL queries
+         ⬇
+[ Database (H2 / MySQL) ]
+
+4. KEY FEATURES & CAPABILITIES
+------------------------------
+• Non-Blocking I/O: The entire stack, from the web server (Netty) to the database driver (R2DBC), is asynchronous. The main thread is never blocked waiting for I/O.
+• Reactive Streams: Uses Project Reactor (Mono & Flux) to handle data streams.
+• CRUD Operations:
+    - POST /tasks : Create a new task
+    - GET /tasks : Stream all tasks (potentially infinite stream handling)
+    - GET /tasks/{id} : Retrieve a specific task
+    - PUT /tasks/{id} : Update task details
+    - PATCH /tasks/{id}/status : Update just the status
+    - DELETE /tasks/{id} : Remove a task
+• Application Config: Centralized configuration via `application.properties` for easy environment switching (e.g., switching from H2 to MySQL).
+
+5. INTERVIEW TALKING POINTS (Why this project?)
+-----------------------------------------------
+
+A. Why Spring WebFlux instead of Spring MVC?
+   "I chose WebFlux to learn about asynchronous, event-driven programming. Traditional MVC allocates a thread per request, which can hit limits under heavy load. WebFlux uses a small number of threads (Event Loop) to handle thousands of concurrent connections, making it highly scalable."
+
+B. What is R2DBC?
+   "JDBC is blocking by nature. If I used JDBC with WebFlux, my reactive threads would get stuck waiting for the database. R2DBC provides a non-blocking driver so the entire request lifecycle remains asynchronous."
+
+C. Mono vs Flux?
+   - Mono: A publisher that produces 0 or 1 element (e.g., "Find Task by ID").
+   - Flux: A publisher that produces 0 to N elements (e.g., "Get All Tasks").
+
+D. Challenges Faced?
+   "Shifting from imperative logic (if/else, loops) to functional/declarative style (map, flatMap, switchIfEmpty) was the biggest learning curve. Debugging reactive streams is also distinct from traditional stack traces."
+
+6. FUTURE ENHANCEMENTS
+----------------------
+- Security: Implement Spring Security WebFlux (JWT Authentication).
+- Frontend: Build a React or Angular frontend to consume the API.
+- Testing: Add integration tests using `StepVerifier` to test reactive streams.
+- Docker: Containerize the application for easy deployment.

@@ -1,0 +1,9 @@
+com/example/taskmanager/repository/TaskRepository.class
+com/example/taskmanager/Main.class
+com/example/taskmanager/config/DatabaseInitializer.class
+com/example/taskmanager/ui/ConsoleUI.class
+com/example/taskmanager/model/TaskStatus.class
+com/example/taskmanager/config/AppConfig.class
+com/example/taskmanager/model/Task.class
+com/example/taskmanager/service/TaskService.class
+com/example/taskmanager/repository/ConnectionManager.class
